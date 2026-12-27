@@ -14,7 +14,8 @@ export default function Apply({inline=false,onComplete,startReview,initial,skill
  const [approval,setApproval]=useState(null)
  const ask=review=>new Promise(resolve=>setApproval({review,resolve}))
  const {fields,rows}=form
- const {errors,amount}=inspect(form,day,person)
+ const {errors,amount:cost}=inspect(form,day,person)
+ const amount=form.type==='cal'?Number(form.fields.请假天数)||null:cost
  Object.assign(errors,server)
  const count=Object.keys(errors).length
  const current=()=>alive.current&&active()
@@ -69,8 +70,8 @@ export default function Apply({inline=false,onComplete,startReview,initial,skill
   try{
    const review=await request('review',{form})
    if(!current())return
-   if(!review.ok||!review.token){setServer(review.errors||{});setNotice(review.message||'未完成 OA 核对，尚未提交。');return}
-   if(!await ask(review)){if(current())await request('invalidate',{});setNotice('已取消，草稿已保留，未提交。');return}
+   if(!review.ok||!review.token){setServer(review.errors||{});setNotice(review.message||'未通过校验，尚未生成回执。');return}
+   if(!await ask(review)){if(current())await request('invalidate',{});setNotice('已取消，草稿已保留，未生成回执。');return}
    if(!current()||read(lock,false)||!save(lock,{type,fields,rows:rows||[],text:form.text||''}))return
    setBusy('正在生成模拟回执…')
    const result=await request('submit',{form,token:review.token,approved:true})
@@ -147,8 +148,9 @@ export default function Apply({inline=false,onComplete,startReview,initial,skill
     {expense&&trips?.length>0&&<label>本人可报销的出差单<select aria-label="选择出差原单" value={fields.出差单号||''} onChange={e=>update('出差单号',e.target.value)}>
      <option value="">选择出差原单</option>{trips.map(t=><option key={t.application_no} value={t.application_no}>{[t.application_no,t.title,t.dates].filter(Boolean).join(' · ')}</option>)}
     </select></label>}
-    {expense&&trips?.length===0&&<p>暂未找到可报销的原单，请先核对「我的单据」。</p>}
-    <div className="apply-grid">{keys[type].map(k=>input(k))}</div>
+    {expense&&trips?.length===0&&<p role="status">示例出差单已报销，可以到「我的单据」查看模拟回执。</p>}
+    {expense&&errors.出差单号&&<p role="alert">{errors.出差单号}</p>}
+    <div className="apply-grid">{keys[type].filter(k=>!expense||k!=='出差单号').map(k=>input(k))}</div>
     {expense&&fields.费用明细&&<p>原草稿明细　{fields.费用明细}</p>}
     {expense&&rows.map((r,i)=><div className="bill" key={i}>
      <div className="apply-line"><b>票据 {String(i+1).padStart(2,'0')}</b>{rows.length>1&&<button className="yf-btn" onClick={()=>change({...form,rows:rows.filter((_,j)=>j!==i)})}>移除此笔</button>}</div>
@@ -159,7 +161,7 @@ export default function Apply({inline=false,onComplete,startReview,initial,skill
    {pending&&<div role="alert">上次提交结果待核实（响应超时）。请先执行一次只读查单，不要重复提交。
     <button className="yf-btn pri" disabled={!!busy} onClick={reconcile}>刷新查单核实</button>
     <button className="yf-btn" disabled={!!busy} onClick={async()=>{if(await ask({unknown:true})&&current()){save(lock,false);setPending(false)}}}>已查单，确认未受理</button></div>}
-   <div className="apply-line end"><b role="status">{busy||(amount!=null&&amount>0?(type==='plane'?'预算合计 ':type==='seal'?'合同金额 ':type==='discount'?'折后报价 ':type==='coupon'?'总面额 ':'报销合计 ')+yuan(amount):'提交前将核对 OA 资料')}</b>
+   <div className="apply-line end"><b role="status">{busy||(amount!=null&&amount>0?(type==='cal'?'请假天数 '+amount+' 天':(type==='plane'?'预算合计 ':type==='seal'?'合同金额 ':type==='discount'?'折后报价 ':type==='coupon'?'总面额 ':'报销合计 ')+yuan(amount)):'请先补齐必填信息')}</b>
    <div className="v-acts"><button className="yf-btn" disabled={!!busy} onClick={home}>返回云帆助手</button>
    <button className="yf-btn pri" disabled={!!busy||!!count||pending} onClick={submit}>核对申请</button></div></div>
   </div>
