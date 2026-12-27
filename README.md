@@ -6,7 +6,8 @@
 
 **把一句出差安排变成可修改的申请单，核对后再提交。**
 
-<img src="docs/stack.svg" width="456" alt="React 18 · JavaScript · esbuild · 9 tests">
+<img src="docs/stack.svg" width="456" alt="React 18 · JavaScript · esbuild · 9 tests"><br>
+<sub>项目更新于 2026-12-27 19:30（北京时间）</sub>
 
 **[试用工作台 ↗](https://soosdsgzc.github.io/yunfan-work/)** · [工作流程](#工作流程) · [产品复盘](https://github.com/soosdsgzc/soosdsgzc/blob/main/projects/yunfan.md)<br>
 [技术实现](#技术实现) · [快速开始](#快速开始) · [下载离线版](https://github.com/soosdsgzc/yunfan-work/raw/refs/heads/main/index.html)
