@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" height="32" viewBox="0 0 456 32" font-family="system-ui, -apple-system, sans-serif">
+<rect x="0" width="107.8" height="32" rx="7" fill="#5845C9"/><text x="53.9" y="21.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="600">React 18</text>
+<rect x="115.8" width="126" height="32" rx="7" fill="#324159"/><text x="178.8" y="21.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="600">JavaScript</text>
+<rect x="249.8" width="98.69999999999999" height="32" rx="7" fill="#455873"/><text x="299.15" y="21.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="600">esbuild</text>
+<rect x="356.5" width="98.69999999999999" height="32" rx="7" fill="#5845C9"/><text x="405.85" y="21.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="600">9 tests</text>
+</svg>
